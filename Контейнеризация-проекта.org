@@ -2,8 +2,10 @@
 1. Прописать переменные environment в application.properties (DB_CONNECTION, DB_USERNAME, DB_PASSWORD).
 2. Создать Maven образ ( mvn package ).
 3. Создать Docker образ нашего проекта.
-3.1 Создаем в корней папке пустой файл "Dockerfile"
-3.2 Прописываем команды которые будем выполнять при запуске
+4. Создаем в корней папке пустой файл "Dockerfile"
+
+5. Прописываем команды которые будем выполнять при запуске
+
    *****
     FROM openjdk:15-jdk-alpine # указываем в какой образ преобразовать наш проект
 
@@ -11,12 +13,20 @@
 
     ENTRYPOINT ["java", "-jar", "/project/payment-module-postgres-0.0.1-SNAPSHOT.jar"] # ставим точку входа в образе для запуска проекта
    *****
-4. Создаем "docker-compose.yml" в корневой папке проекта
-4.1 Прописываем нужные команды ( файл в корневой папке с комментариями )
-5. Прописав все настройки и зависимости запускаем docker-compose up --build
+
+6. Создаем "docker-compose.yml" в корневой папке проекта
+
+7. Прописываем нужные команды ( файл в корневой папке с комментариями )
+8. Прописав все настройки и зависимости запускаем docker-compose up --build
 
 ------ Сейчас мы запустили проект локально на нашей машине
 
 ------ Теперь надо запушить образ нашего проекта в DockerHub и попробовать запустить уже с образами из dockerHub 
 
 [[https://ropenscilabs.github.io/r-docker-tutorial/04-Dockerhub.html][Загрузка образа в DockerHub]]
+
+------ После поменяв название образа приложения в docker-compose повторяем шаг запуска docker-compose up --build
+#+BEGIN_QUOTE
+ docker-compose up --build ( перед build 2 -)
+#+END_QUOTE
+
